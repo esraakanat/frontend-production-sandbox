@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
 
-First, run the development server:
+## Environment Configuration
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+2. Update `.env.local` with your local configuration values.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Environment Variables
 
-## Learn More
+- `NEXT_PUBLIC_API_URL`: The base URL for API requests
+- `NEXT_PUBLIC_ENV`: Environment name (development, staging, production)
 
-To learn more about Next.js, take a look at the following resources:
+### Important Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Why `NEXT_PUBLIC_` prefix?**
+- In Next.js, only environment variables prefixed with `NEXT_PUBLIC_` are exposed to the browser
+- Variables without this prefix are only available on the server-side
+- This is a security feature to prevent accidental exposure of sensitive server-side variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**What must never be stored in frontend env files?**
+- Secret API keys or tokens
+- Database credentials
+- Private keys or certificates
+- Any sensitive authentication secrets
+- Only use `NEXT_PUBLIC_` for values that are safe to expose in the browser
 
-## Deploy on Vercel
+**How dev / staging / production environments differ:**
+- **Development**: Uses `.env.local` with local API endpoints (e.g., `http://localhost:3000/api`)
+- **Staging**: Uses environment variables set in the hosting platform, pointing to staging API
+- **Production**: Uses environment variables set in the hosting platform, pointing to production API
+- Each environment should have different API URLs and potentially different feature flags
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
